@@ -10,4 +10,10 @@ const goals = [
   "ter o meu código optimizado!",
 ];
 
-export { goals, userData };
+
+const cGoalsData = { 
+  title: 'Web Development', 
+  description:'Learn the fundamentals of web development with HTML, CSS, and JavaScript.'
+}
+
+export { goals, userData, cGoalsData };

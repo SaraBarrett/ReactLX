@@ -1,12 +1,19 @@
+
+
 import { useState } from "react";
 import heroImg from "./assets/hero.png";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
 import "./App.css";
-import FirstComponent from "./components/FirstComponent";
+
 import MainGoal from "./components/MainGoal";
 import Card from "./components/Card";
-import { goals, userData } from "./data/ourData";
+import { goals, userData, cGoalsData } from "./data/ourData";
+import CourseGoal from "./components/CourseGoal";
+import FirstComponent from "./components/FirstComponent";
+import Login from "./components/auth/Login";
+
+
 
 
 
@@ -15,7 +22,10 @@ function App() {
 
   return (
     <>
+      <Login/>
       <FirstComponent />
+      <CourseGoal {...cGoalsData} />
+
       <MainGoal goal={goals[0]} />
       <MainGoal goal={goals[1]} />
       <MainGoal goal={goals[2]} />
