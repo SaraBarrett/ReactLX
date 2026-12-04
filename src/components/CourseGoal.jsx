@@ -12,6 +12,7 @@ export default function CourseGoal({
 
   function handleClick(message) {
     setMyCourse(message);
+  
   }
 
   return (
@@ -19,13 +20,22 @@ export default function CourseGoal({
       <h2>{title}</h2>
       <p>{description}</p>
       <menu>
-        <ButtonComponent functionForClick={() => handleClick("jsx")}>
+        <ButtonComponent
+          isActive={myCourse == "jsx"}
+          functionForClick={() => handleClick("jsx")}
+        >
           JSX
         </ButtonComponent>
-        <ButtonComponent functionForClick={() => handleClick("props")}>
+        <ButtonComponent
+          isActive={myCourse == "props"}
+          functionForClick={() => handleClick("props")}
+        >
           Props
         </ButtonComponent>
-        <ButtonComponent functionForClick={() => handleClick("state")}>
+        <ButtonComponent
+          isActive={myCourse == "state"}
+          functionForClick={() => handleClick("state")}
+        >
           State
         </ButtonComponent>
       </menu>

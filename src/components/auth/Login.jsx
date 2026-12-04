@@ -1,15 +1,20 @@
+import { useState } from 'react';
 import ButtonComponent from '../ButtonComponent';
 import './Auth.css';
 
 
 export default function Login() {
+  const [myName, setName] =useState();
 
   function hello(name) {
+    setName(name);
     alert(`Hello ${name}`);
+
+    console.log(myName);
   }
 
   return (
-    <form>
+    <div>
       <h2>Login</h2>
       <div className="control-row">
         <div className="control no-margin">
@@ -24,8 +29,8 @@ export default function Login() {
       </div>
 
       <p className="form-actions">
-      <ButtonComponent functionForClick={()=>hello('Sara')}>Login</ButtonComponent>
+      <ButtonComponent isActive={myName == 'Sara'} functionForClick={()=>hello('Sara')}>Login</ButtonComponent>
       </p>
-    </form>
+    </div>
   );
 }

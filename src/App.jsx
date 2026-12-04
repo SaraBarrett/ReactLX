@@ -1,5 +1,3 @@
-
-
 import { useState } from "react";
 import heroImg from "./assets/hero.png";
 import reactLogo from "./assets/react.svg";
@@ -13,15 +11,16 @@ import CourseGoal from "./components/CourseGoal";
 import FirstComponent from "./components/FirstComponent";
 import Login from "./components/auth/Login";
 import Discount from "./components/Discount";
-
+import Delete from "./components/Delete";
 
 function App() {
   const [count, setCount] = useState(0);
 
   return (
     <>
-      <Discount/>
-      <Login/>
+      <Delete />
+      <Discount />
+      <Login />
       <FirstComponent />
       <CourseGoal {...cGoalsData} />
 
@@ -44,7 +43,7 @@ function App() {
         <button
           type="button"
           className="counter"
-          onClick={() => setCount((prev)=>prev + 1)}
+          onClick={() => setCount((prev) => prev + 1)}
         >
           Count is {count}
         </button>
@@ -53,10 +52,7 @@ function App() {
       <div className="ticks"></div>
 
       <section id="next-steps">
-        <Card
-          {...userData}
-          age={40}
-        />
+        <Card {...userData} age={40} />
         <Card firstName="Bruno" title="Coordenador" />
         <Card firstName="António" title="Formador" />
       </section>
