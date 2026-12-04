@@ -12,9 +12,7 @@ import { goals, userData, cGoalsData } from "./data/ourData";
 import CourseGoal from "./components/CourseGoal";
 import FirstComponent from "./components/FirstComponent";
 import Login from "./components/auth/Login";
-
-
-
+import Discount from "./components/Discount";
 
 
 function App() {
@@ -22,6 +20,7 @@ function App() {
 
   return (
     <>
+      <Discount/>
       <Login/>
       <FirstComponent />
       <CourseGoal {...cGoalsData} />
@@ -45,7 +44,7 @@ function App() {
         <button
           type="button"
           className="counter"
-          onClick={() => setCount((count) => count + 1)}
+          onClick={() => setCount((prev)=>prev + 1)}
         >
           Count is {count}
         </button>
