@@ -7,7 +7,8 @@ import ErrorPage from "./pages/ErrorPage";
 import CoursesList from "./pages/CoursesList";
 import CourseDetail from "./pages/CourseDetail";
 import RickMorty from "./pages/RickyMorty";
-import Holidays from "./pages/Holidays"
+import Holidays from "./pages/Holidays";
+import Signup from "./pages/auth/Signup";
 
 const routes = createBrowserRouter([
   {
@@ -21,8 +22,7 @@ const routes = createBrowserRouter([
       { path: "/course-detail/:name", element: <CourseDetail /> },
       { path: "/rickAndMorty", element: <RickMorty /> },
       { path: "/Holidays", element: <Holidays /> },
-
-      
+      { path: "/registo", element: <Signup /> },
     ],
   },
 ]);

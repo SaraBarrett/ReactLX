@@ -23,6 +23,15 @@ export default function Holidays() {
       });
   }, []);
 
+  //carrega os dados que o user escolheu da api
+  useEffect(() => {
+    fetch("http://localhost:3000/user-places")
+      .then((response) => response.json())
+      .then((resData) => {
+        setUserPlaces(resData.places);
+      });
+  }, []);
+
   function updateVisualUserPlaces(selectedPlace) {
     //actualizar dados visualmente de acordo com o que o user seleccionou
     const prevPlaces = userPlaces || [];
@@ -35,13 +44,19 @@ export default function Holidays() {
 
     setUserPlaces(updatedPlaces);
 
-
-    
     //actualizar dados no servidor, para que quando eu faça refresh ele carregue os dados 'guardados'
     updatePlaces(updatedPlaces);
+  }
 
+  //função que remove o lugar
+  function removePlace(placeToDelete) {
+    // O filter() percorre o array e devolve uma lista nova APENAS com os lugares cujo 'id' seja diferente do lugar em que acabaste de clicar.
+    const updatedPlaces = userPlaces.filter(
+      (place) => place.id !== placeToDelete.id,
+    ); 
 
-
+    setUserPlaces(updatedPlaces); //Atualiza o para remover a imagem imediatamente visualmente
+    updatePlaces(updatedPlaces);// Manda a lista atualizada para a API
   }
 
   return (
@@ -51,6 +66,7 @@ export default function Holidays() {
         title="Lugares Escolhidos"
         fallbackText="Ainda não existem lugares escolhidos pelo user"
         places={userPlaces}
+        onSelectPlace={removePlace}
       />
 
       <Places
