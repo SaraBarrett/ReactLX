@@ -6,6 +6,8 @@ import FrontOffice from "./components/layouts/FrontOffice";
 import ErrorPage from "./pages/ErrorPage";
 import CoursesList from "./pages/CoursesList";
 import CourseDetail from "./pages/CourseDetail";
+import RickMorty from "./pages/RickyMorty";
+import Holidays from "./pages/Holidays"
 
 const routes = createBrowserRouter([
   {
@@ -17,17 +19,16 @@ const routes = createBrowserRouter([
       { path: "/content", element: <ContentPage /> },
       { path: "/courses", element: <CoursesList /> },
       { path: "/course-detail/:name", element: <CourseDetail /> },
+      { path: "/rickAndMorty", element: <RickMorty /> },
+      { path: "/Holidays", element: <Holidays /> },
+
+      
     ],
-    
   },
 ]);
 
 function App() {
-
-
   return <RouterProvider router={routes} />;
-
-
 }
 
 export default App;

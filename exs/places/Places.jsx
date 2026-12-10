@@ -1,4 +1,4 @@
-import './Places.css'
+import './places.css'
 
 export default function Places({ title, places = null, fallbackText, onSelectPlace }) {
   return (
